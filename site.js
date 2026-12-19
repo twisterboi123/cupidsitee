@@ -45,29 +45,6 @@
     return { img, tint };
   }
 
-  // Easter egg: a member with "secret" (a GIF) jumpscares whoever clicks them.
-  function jumpscare(m, el) {
-    const src = /^easter\/[\w-]+\.gif$/.test(m.secret || "") ? m.secret : "";
-    if (!src) return;
-    new Image().src = src; // preload, so it is instant
-    el.addEventListener("click", () => {
-      if (document.querySelector(".jumpscare")) return;
-      const box = make("div", "jumpscare");
-      const img = make("img");
-      img.src = `${src}?${Date.now()}`; // restart the GIF every time
-      img.alt = "";
-      box.append(img);
-      document.body.append(box);
-      const close = () => {
-        box.remove();
-        document.removeEventListener("keydown", close);
-      };
-      box.addEventListener("click", close);
-      document.addEventListener("keydown", close);
-      setTimeout(close, 2600);
-    });
-  }
-
   function roleBadge(role) {
     return make("span", isFounder(role) ? "role top" : "role", role || "Lid");
   }
@@ -132,6 +109,81 @@
     });
   }
 
+  // Profile: click a member to see their pronouns, bio, interests, hobbies and favourite colour.
+  const COLORS = {
+    rood: "#e0464f", roze: "#f06fae", babyroze: "#ffc2de", paars: "#8a5cf0", lila: "#c8a2f0",
+    blauw: "#3d8fe0", lichtblauw: "#8cc8ff", babyblauw: "#a8d8ff", donkerblauw: "#1f3f8f",
+    groen: "#3fae5a", lichtgroen: "#9fe0a8", donkergroen: "#1f6b35", mint: "#9fe8c8", turquoise: "#2cc4c4",
+    geel: "#f5d000", oranje: "#ff8a2b", zwart: "#111111", wit: "#ffffff", grijs: "#999999",
+    bruin: "#8b5a2b", beige: "#e8d6b8", goud: "#d4af37", zilver: "#c0c0c0",
+  };
+  const swatchOf = (name) => {
+    const key = String(name).toLowerCase().replace(/\s+/g, "");
+    return COLORS[key] || (window.CSS && CSS.supports("color", key) ? key : "");
+  };
+
+  let dialog;
+  function openProfile(m) {
+    if (!dialog) {
+      dialog = make("dialog", "profile");
+      dialog.addEventListener("click", (e) => e.target === dialog && dialog.close()); // click outside
+      document.body.append(dialog);
+    }
+    dialog.textContent = "";
+    const close = make("button", "close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", "Sluiten");
+    close.addEventListener("click", () => dialog.close());
+
+    const box = make("div", "photo");
+    const { img, tint } = picture(m, "real", "");
+    if (tint) box.style.setProperty("--tint", tint);
+    box.append(img);
+    img.loading = "eager";
+
+    const info = make("div", "info");
+    info.append(make("h2", "", m.name));
+    if (m.pronouns) info.append(make("p", "pronouns", m.pronouns));
+    info.append(roleBadge(m.role));
+    if (m.bio) info.append(make("p", "bio", m.bio));
+    const facts = make("dl");
+    const fact = (label, value, extra) => {
+      if (!value) return;
+      const dd = make("dd");
+      if (extra) dd.append(extra);
+      dd.append(value);
+      facts.append(make("dt", "", label), dd);
+    };
+    fact("Interesses", m.interests);
+    fact("Hobby's", m.hobbies);
+    if (m.color) {
+      const color = swatchOf(m.color);
+      const dot = color ? make("span", "swatch") : null;
+      if (dot) dot.style.background = color;
+      fact("Favoriete kleur", m.color, dot);
+    }
+    if (facts.children.length) info.append(facts);
+    if (!m.bio && !facts.children.length) info.append(make("p", "bio muted", "Nog geen beschrijving."));
+
+    dialog.append(close, box, info);
+    dialog.setAttribute("aria-label", `Profiel van ${m.name}`);
+    dialog.showModal();
+  }
+
+  function clickable(el, m) {
+    el.classList.add("clickable");
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `Profiel van ${m.name}`);
+    el.addEventListener("click", () => openProfile(m));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openProfile(m);
+      }
+    });
+  }
+
   // home: round avatars
   const team = document.getElementById("team");
   if (team) {
@@ -142,7 +194,7 @@
       if (tint) box.style.setProperty("--tint", tint);
       box.append(img);
       li.append(box, make("h3", "", m.name), make("p", "", m.role));
-      jumpscare(m, li);
+      clickable(li, m);
       team.append(li);
     });
   }
@@ -155,9 +207,11 @@
       const { img, tint } = picture(m, "real", "");
       if (tint) box.style.setProperty("--tint", tint);
       box.append(img);
-      card.append(box, make("h2", "", m.name), roleBadge(m.role));
+      card.append(box, make("h2", "", m.name));
+      if (m.pronouns) card.append(make("p", "pronouns", m.pronouns));
+      card.append(roleBadge(m.role));
       if (m.bio) card.append(make("p", "bio", m.bio));
-      jumpscare(m, card);
+      clickable(card, m);
       el.append(card);
     });
   }
@@ -176,6 +230,7 @@
     core.forEach((m) => {
       const li = make("li");
       li.append(make("strong", "", m.name), roleBadge(m.role));
+      clickable(li, m);
       roles.append(li);
     });
   }

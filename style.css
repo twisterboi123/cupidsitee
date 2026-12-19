@@ -509,22 +509,45 @@ footer a:hover { color: var(--lime); }
 footer .small { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(223, 245, 225, 0.2); font-size: 0.9rem; opacity: 0.8; }
 
 /* ---------- motion ---------- */
-/* easter egg (site.js) */
-.jumpscare {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  background: #000;
-  animation: scare 0.12s ease-out;
+/* profiel van een lid (site.js) */
+.clickable { cursor: pointer; }
+.clickable:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 16px; }
+.member .pronouns { margin: -2px 0 8px; font-size: 0.9rem; opacity: 0.8; }
+
+.profile {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--green);
+  overflow: auto;
 }
-.jumpscare img { height: 100vh; width: 100vw; object-fit: contain; animation: shake 0.1s linear 6; }
-@keyframes scare { from { transform: scale(1.6); } to { transform: scale(1); } }
-@keyframes shake {
-  25% { transform: translate(-8px, 6px); }
-  50% { transform: translate(7px, -7px); }
-  75% { transform: translate(-6px, -5px); }
+.profile[open] { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; animation: pop 0.18s ease-out; }
+.profile::backdrop { background: rgba(10, 20, 14, 0.55); }
+.profile .photo { border-radius: 18px; }
+.profile h2 { margin: 4px 0 2px; font-family: "Lilita One", "Fredoka", sans-serif; font-weight: 400; font-size: 2.4rem; line-height: 1.05; }
+.profile .pronouns { margin: 0 0 10px; opacity: 0.8; }
+.profile .bio { margin: 14px 0 0; font-size: 1.05rem; }
+.profile .muted { opacity: 0.7; }
+.profile dl { margin: 16px 0 0; display: grid; gap: 4px 14px; grid-template-columns: auto 1fr; }
+.profile dt { font-weight: 600; }
+.profile dd { margin: 0; }
+.profile .swatch { display: inline-block; width: 1em; height: 1em; margin-right: 6px; border: 2px solid var(--ink); border-radius: 50%; vertical-align: -0.15em; }
+.profile .close {
+  position: absolute; top: 10px; right: 12px;
+  width: 40px; height: 40px;
+  border: 2px solid var(--ink); border-radius: 50%;
+  background: var(--lime); color: var(--deep);
+  font: 600 1.5rem/1 "Fredoka", sans-serif; cursor: pointer;
+}
+@keyframes pop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (max-width: 600px) {
+  .profile[open] { grid-template-columns: 1fr; padding: 16px; }
+  .profile .photo { width: 60%; margin: 0 auto; }
+  .profile h2 { font-size: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
