@@ -1,16 +1,19 @@
-// Vult de pagina's met de inhoud uit content.js (leden, links, teksten, logo).
+// Vult de pagina's met de inhoud uit content.js (leden, links, teksten, logo, aankondiging).
 {
   const data = window.CUPID || {};
   const members = Array.isArray(data.members) ? data.members : [];
+  // "core" = core team (home, Core team, Over ons); "lid" = gewone leden (pagina Leden)
+  const core = members.filter((m) => m.group !== "lid");
+  const regular = members.filter((m) => m.group === "lid");
   // members without a photo get the sticker icons in turn
   let n = 0;
   const iconOf = new Map(members.filter((m) => !m.photo).map((m) => [m, n++]));
   const all = (sel) => document.querySelectorAll(sel);
   const ICONS = [
-    ["star", "#e6f8c9"],
-    ["heart", "#c6efcc"],
-    ["sparkle", "#d9f3e4"],
-    ["clover", "#e6f8c9"],
+    ["star", "var(--mint-2)"],
+    ["heart", "var(--mint)"],
+    ["sparkle", "var(--mint-2)"],
+    ["clover", "var(--mint)"],
   ];
   const SOCIALS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
 
@@ -48,7 +51,45 @@
 
   // texts
   for (const [key, value] of Object.entries(data.texts || {})) {
-    if (value) all(`[data-text="${key}"]`).forEach((e) => (e.textContent = value));
+    if (value && key !== "marquee") all(`[data-text="${key}"]`).forEach((e) => (e.textContent = value));
+  }
+
+  // scrolling band: words separated by commas
+  const words = String((data.texts || {}).marquee || "")
+    .split(",")
+    .map((w) => w.trim())
+    .filter(Boolean);
+  if (words.length) {
+    all(".marquee .track > span").forEach((span) => {
+      span.textContent = "";
+      for (let round = 0; round < 2; round++) {
+        for (const word of words) {
+          span.append(/^cup!?d$/i.test(word) ? make("b", "title-font", word) : word, " ");
+          const star = make("img");
+          star.src = "icons/sparkle.svg";
+          star.alt = "";
+          span.append(star, " ");
+        }
+      }
+    });
+  }
+
+  // announcement bar at the top of every page
+  const note = data.announcement || {};
+  if (note.text) {
+    const bar = make("div", "announce");
+    const wrap = make("div", "wrap");
+    wrap.append(make("span", "", note.text));
+    const url = safeUrl(note.link);
+    if (url) {
+      const a = make("a", "", "Meer info →");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      wrap.append(" ", a);
+    }
+    bar.append(wrap);
+    document.body.prepend(bar);
   }
 
   // links: a link that is not set hides its button
@@ -71,7 +112,7 @@
   // home: round avatars
   const team = document.getElementById("team");
   if (team) {
-    members.forEach((m) => {
+    core.forEach((m) => {
       const li = make("li");
       const box = make("div", "avatar");
       const { img, tint } = picture(m, "", "ph");
@@ -82,24 +123,32 @@
     });
   }
 
-  // members page: cards
-  const cards = document.getElementById("members");
-  if (cards) {
-    members.forEach((m) => {
+  // Core team and Leden pages: cards
+  function cardsInto(el, list) {
+    list.forEach((m) => {
       const card = make("article", "member");
       const box = make("div", "photo");
       const { img, tint } = picture(m, "real", "");
       if (tint) box.style.setProperty("--tint", tint);
       box.append(img);
       card.append(box, make("h2", "", m.name), roleBadge(m.role));
-      cards.append(card);
+      if (m.bio) card.append(make("p", "bio", m.bio));
+      el.append(card);
     });
+  }
+  const cards = document.getElementById("members");
+  if (cards) cardsInto(cards, core);
+  const regularCards = document.getElementById("regular");
+  if (regularCards) {
+    cardsInto(regularCards, regular);
+    const empty = document.getElementById("regular-empty");
+    if (empty) empty.hidden = regular.length > 0;
   }
 
   // about page: role list
   const roles = document.getElementById("roles");
   if (roles) {
-    members.forEach((m) => {
+    core.forEach((m) => {
       const li = make("li");
       li.append(make("strong", "", m.name), roleBadge(m.role));
       roles.append(li);

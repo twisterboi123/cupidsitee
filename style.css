@@ -25,6 +25,20 @@ body {
 
 [hidden] { display: none !important; }
 
+/* kleurthema (theme.js): de groene stickers krijgen de kleur van het thema */
+img[src^="icons/"] { filter: var(--icon-filter, none); }
+
+/* aankondiging bovenaan (site.js) */
+.announce {
+  background: var(--lime);
+  color: var(--deep);
+  border-bottom: 2px solid var(--deep);
+  font-weight: 600;
+  text-align: center;
+}
+.announce .wrap { padding-block: 10px; }
+.announce a { color: inherit; white-space: nowrap; }
+
 img { max-width: 100%; display: block; }
 img.icon { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.25em; }
 
@@ -96,7 +110,8 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 640px) {
   .nav .wrap { flex-direction: column; gap: 4px; padding-block: 10px; }
-  .nav ul a { padding: 6px 12px; font-size: 0.95rem; }
+  .nav ul { flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .nav ul a { padding: 6px 11px; font-size: 0.92rem; }
 }
 
 /* ---------- buttons ---------- */
@@ -299,7 +314,8 @@ a:focus-visible, button:focus-visible {
 /* ---------- member cards ---------- */
 .members {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 230px));
+  justify-content: center;
   gap: clamp(16px, 3vw, 28px);
 }
 
@@ -352,7 +368,22 @@ a:focus-visible, button:focus-visible {
 
 .role.top { background: var(--deep); color: #fff; }
 
+.member .bio { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.45; }
+
+.empty {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 2px dashed var(--green);
+  border-radius: 24px;
+  background: var(--mint);
+  text-align: center;
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
+  .members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .member .bio { font-size: 0.85rem; }
   .member { padding: 10px 10px 16px; border-radius: 20px; box-shadow: 4px 4px 0 var(--green); }
   .member h2 { font-size: 1.7rem; margin-top: 10px; }
   .member .role { font-size: 0.82rem; padding: 2px 10px; }
