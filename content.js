@@ -39,7 +39,7 @@ window.CUPID = {
       "name": "Rikki",
       "role": "Medeoprichter",
       "group": "core",
-      "bio": "",
+      "bio": "ik ben echt zo excited om dit te doen guys",
       "photo": "photos/riki.jpg",
       "focus": "50% 18%",
       "pronouns": "hij/hem",
