@@ -41,7 +41,7 @@ window.CUPID = {
     {
       "name": "Rune",
       "role": "BTS Manager",
-      "photo": "photos/rune-mxuzz4p3.jpg",
+      "photo": "photos/rune.jpg",
       "focus": "50% 20%"
     }
   ]
