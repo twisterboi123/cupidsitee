@@ -38,13 +38,19 @@
             <img class="big-icon" src="icons/sparkle.svg" alt="" />
             <h2>Discord</h2>
             <p>Praat met ons en de andere leden op onze Discord-server.</p>
-            <a class="btn" href="https://discord.gg/dbDZbDR7Er" target="_blank" rel="noopener">Naar Discord</a>
+            <a class="btn" href="https://discord.gg/dbDZbDR7Er" data-link="discord" target="_blank" rel="noopener">Naar Discord</a>
           </div>
           <div class="panel tile">
             <img class="big-icon" src="icons/heart.svg" alt="" />
             <h2>Auditie</h2>
             <p>Wil je meedoen met CUP!D? Vul hier het auditieformulier in.</p>
-            <a class="btn lime" href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" target="_blank" rel="noopener">Auditieformulier</a>
+            <a class="btn lime" href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" data-link="audition" target="_blank" rel="noopener">Auditieformulier</a>
+          </div>
+          <div class="panel tile" id="socials" hidden>
+            <img class="big-icon" src="icons/star.svg" alt="" />
+            <h2>Socials</h2>
+            <p>Volg CUP!D ook hier.</p>
+            <div class="btn-row start"></div>
           </div>
         </div>
       </section>
@@ -55,7 +61,7 @@
         <div class="cols">
           <div>
             <a href="index.html" class="brand title-font">cup!d</a>
-            <p>K-pop cover dance crew uit België</p>
+            <p data-text="tagline">K-pop cover dance crew uit België</p>
           </div>
           <div>
             <h3>Pagina's</h3>
@@ -69,13 +75,15 @@
           <div>
             <h3>Meedoen</h3>
             <ul>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" target="_blank" rel="noopener">Auditieformulier</a></li>
-              <li><a href="https://discord.gg/dbDZbDR7Er" target="_blank" rel="noopener">Discord</a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" data-link="audition" target="_blank" rel="noopener">Auditieformulier</a></li>
+              <li><a href="https://discord.gg/dbDZbDR7Er" data-link="discord" target="_blank" rel="noopener">Discord</a></li>
             </ul>
           </div>
         </div>
         <p class="small">© 2026 CUP!D</p>
       </div>
     </footer>
+    <script src="content.js"></script>
+    <script src="site.js"></script>
   </body>
 </html>

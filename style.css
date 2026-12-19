@@ -23,6 +23,8 @@ body {
   overflow-x: clip;
 }
 
+[hidden] { display: none !important; }
+
 img { max-width: 100%; display: block; }
 img.icon { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.25em; }
 
@@ -122,6 +124,7 @@ a:focus-visible, button:focus-visible {
 .btn.ghost:hover { background: var(--mint); }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.btn-row.start { justify-content: flex-start; }
 
 /* ---------- dotted band (hero + page headers) ---------- */
 .dots {
@@ -155,6 +158,9 @@ a:focus-visible, button:focus-visible {
   object-fit: cover;
   mix-blend-mode: multiply; /* the logo has a white background: blend it into the mint */
 }
+
+/* a logo uploaded through the bot: show it whole */
+.hero .logo.custom { aspect-ratio: auto; object-fit: contain; max-height: 340px; }
 
 .tagline {
   margin: 4px 0 6px;

@@ -28,34 +28,13 @@
       <section class="page-head dots">
         <div class="wrap">
           <h1>Onze leden</h1>
-          <p>Oprichter, medeoprichters en admin van CUP!D.</p>
+          <p>Maak kennis met de crew.</p>
         </div>
       </section>
 
       <section class="section">
         <div class="wrap">
-          <div class="members">
-            <article class="member">
-              <div class="photo"><img class="real" src="rowan.png" alt="Rowan" /></div>
-              <h2>Rowan</h2>
-              <span class="role top">Oprichter</span>
-            </article>
-            <article class="member">
-              <div class="photo" style="--tint: #e6f8c9"><img src="icons/star.svg" alt="" /></div>
-              <h2>Sam</h2>
-              <span class="role top">Medeoprichter</span>
-            </article>
-            <article class="member">
-              <div class="photo"><img class="real" src="riki.jpg" alt="Riki" style="object-position: center 22%" /></div>
-              <h2>Riki</h2>
-              <span class="role top">Medeoprichter</span>
-            </article>
-            <article class="member">
-              <div class="photo" style="--tint: #c6efcc"><img src="icons/heart.svg" alt="" /></div>
-              <h2>Marie</h2>
-              <span class="role">Admin</span>
-            </article>
-          </div>
+          <div class="members" id="members"></div>
         </div>
       </section>
 
@@ -66,8 +45,8 @@
           <h2>Wil je meedoen met CUP!D?</h2>
           <p>Vul hier het auditieformulier in. Vragen? Stel ze gerust op onze Discord.</p>
           <div class="btn-row">
-            <a class="btn lime" href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" target="_blank" rel="noopener">Auditieformulier <img class="icon" src="icons/heart.svg" alt="" /></a>
-            <a class="btn ghost" href="https://discord.gg/dbDZbDR7Er" target="_blank" rel="noopener">Onze Discord</a>
+            <a class="btn lime" href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" data-link="audition" target="_blank" rel="noopener">Auditieformulier <img class="icon" src="icons/heart.svg" alt="" /></a>
+            <a class="btn ghost" href="https://discord.gg/dbDZbDR7Er" data-link="discord" target="_blank" rel="noopener">Onze Discord</a>
           </div>
         </div>
       </section>
@@ -78,7 +57,7 @@
         <div class="cols">
           <div>
             <a href="index.html" class="brand title-font">cup!d</a>
-            <p>K-pop cover dance crew uit België</p>
+            <p data-text="tagline">K-pop cover dance crew uit België</p>
           </div>
           <div>
             <h3>Pagina's</h3>
@@ -92,13 +71,15 @@
           <div>
             <h3>Meedoen</h3>
             <ul>
-              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" target="_blank" rel="noopener">Auditieformulier</a></li>
-              <li><a href="https://discord.gg/dbDZbDR7Er" target="_blank" rel="noopener">Discord</a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform" data-link="audition" target="_blank" rel="noopener">Auditieformulier</a></li>
+              <li><a href="https://discord.gg/dbDZbDR7Er" data-link="discord" target="_blank" rel="noopener">Discord</a></li>
             </ul>
           </div>
         </div>
         <p class="small">© 2026 CUP!D</p>
       </div>
     </footer>
+    <script src="content.js"></script>
+    <script src="site.js"></script>
   </body>
 </html>
