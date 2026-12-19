@@ -7,16 +7,34 @@ window.CUPID = {
     "about": "CUP!D is een K-pop cover dance crew uit België."
   },
   "links": {
-    "audition": "https://docs.google.com/forms/d/e/1FAIpQLScI7xHIM_yu_5SOIj8dtATFQhR0thQOAKKcQ8CklyKhYct1bw/viewform",
+    "audition": "https://forms.gle/TXursmhp4PMZzuxe6",
     "discord": "https://discord.gg/dbDZbDR7Er",
     "instagram": "",
     "tiktok": "",
     "youtube": ""
   },
   "members": [
-    { "name": "Rowan", "role": "Oprichter", "photo": "photos/rowan.jpg", "focus": "50% 30%" },
-    { "name": "Sam", "role": "Medeoprichter", "photo": "" },
-    { "name": "Riki", "role": "Medeoprichter", "photo": "photos/riki.jpg", "focus": "50% 18%" },
-    { "name": "Mai", "role": "Admin", "photo": "" }
+    {
+      "name": "Rowan",
+      "role": "Oprichter",
+      "photo": "photos/rowan.jpg",
+      "focus": "50% 30%"
+    },
+    {
+      "name": "Sam",
+      "role": "Medeoprichter",
+      "photo": ""
+    },
+    {
+      "name": "Riki",
+      "role": "Medeoprichter",
+      "photo": "photos/riki.jpg",
+      "focus": "50% 18%"
+    },
+    {
+      "name": "Mai",
+      "role": "Admin",
+      "photo": ""
+    }
   ]
 };
