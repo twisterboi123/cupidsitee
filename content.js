@@ -32,7 +32,7 @@ window.CUPID = {
       "focus": "50% 18%"
     },
     {
-      "name": "Mai",
+      "name": "Marie",
       "role": "Admin",
       "photo": ""
     }
