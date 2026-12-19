@@ -509,6 +509,24 @@ footer a:hover { color: var(--lime); }
 footer .small { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(223, 245, 225, 0.2); font-size: 0.9rem; opacity: 0.8; }
 
 /* ---------- motion ---------- */
+/* easter egg (site.js) */
+.jumpscare {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  animation: scare 0.12s ease-out;
+}
+.jumpscare img { height: 100vh; width: 100vw; object-fit: contain; animation: shake 0.1s linear 6; }
+@keyframes scare { from { transform: scale(1.6); } to { transform: scale(1); } }
+@keyframes shake {
+  25% { transform: translate(-8px, 6px); }
+  50% { transform: translate(7px, -7px); }
+  75% { transform: translate(-6px, -5px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }

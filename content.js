@@ -49,7 +49,8 @@ window.CUPID = {
       "group": "core",
       "bio": "",
       "photo": "photos/sam-mxuzw2rj.jpg",
-      "focus": "50% 20%"
+      "focus": "50% 20%",
+      "secret": "easter/get-samed.gif"
     },
     {
       "name": "Marie",

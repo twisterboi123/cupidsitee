@@ -45,6 +45,29 @@
     return { img, tint };
   }
 
+  // Easter egg: a member with "secret" (a GIF) jumpscares whoever clicks them.
+  function jumpscare(m, el) {
+    const src = /^easter\/[\w-]+\.gif$/.test(m.secret || "") ? m.secret : "";
+    if (!src) return;
+    new Image().src = src; // preload, so it is instant
+    el.addEventListener("click", () => {
+      if (document.querySelector(".jumpscare")) return;
+      const box = make("div", "jumpscare");
+      const img = make("img");
+      img.src = `${src}?${Date.now()}`; // restart the GIF every time
+      img.alt = "";
+      box.append(img);
+      document.body.append(box);
+      const close = () => {
+        box.remove();
+        document.removeEventListener("keydown", close);
+      };
+      box.addEventListener("click", close);
+      document.addEventListener("keydown", close);
+      setTimeout(close, 2600);
+    });
+  }
+
   function roleBadge(role) {
     return make("span", isFounder(role) ? "role top" : "role", role || "Lid");
   }
@@ -119,6 +142,7 @@
       if (tint) box.style.setProperty("--tint", tint);
       box.append(img);
       li.append(box, make("h3", "", m.name), make("p", "", m.role));
+      jumpscare(m, li);
       team.append(li);
     });
   }
@@ -133,6 +157,7 @@
       box.append(img);
       card.append(box, make("h2", "", m.name), roleBadge(m.role));
       if (m.bio) card.append(make("p", "bio", m.bio));
+      jumpscare(m, card);
       el.append(card);
     });
   }
