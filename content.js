@@ -21,16 +21,16 @@ window.CUPID = {
       "focus": "50% 30%"
     },
     {
-      "name": "Sam",
-      "role": "Medeoprichter",
-      "photo": "photos/sam-mxuzw2rj.jpg",
-      "focus": "50% 20%"
-    },
-    {
       "name": "Rikki",
       "role": "Medeoprichter",
       "photo": "photos/riki.jpg",
       "focus": "50% 18%"
+    },
+    {
+      "name": "Yanah",
+      "role": "medeoprichter",
+      "photo": "photos/sam-mxuzw2rj.jpg",
+      "focus": "50% 20%"
     },
     {
       "name": "Marie",
