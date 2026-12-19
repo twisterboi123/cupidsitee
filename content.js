@@ -26,7 +26,7 @@ window.CUPID = {
       "photo": ""
     },
     {
-      "name": "Riki",
+      "name": "Rikki",
       "role": "Medeoprichter",
       "photo": "photos/riki.jpg",
       "focus": "50% 18%"
