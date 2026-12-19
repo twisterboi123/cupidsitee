@@ -23,7 +23,7 @@ window.CUPID = {
     {
       "name": "Sam",
       "role": "Medeoprichter",
-      "photo": "photos/sam-mxuzujrl.jpg",
+      "photo": "photos/sam-mxuzw2rj.jpg",
       "focus": "50% 20%"
     },
     {
