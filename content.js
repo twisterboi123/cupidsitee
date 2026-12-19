@@ -34,7 +34,8 @@ window.CUPID = {
     {
       "name": "Marie",
       "role": "Admin",
-      "photo": ""
+      "photo": "photos/marie-mxuzqqkh.jpg",
+      "focus": "50% 20%"
     }
   ]
 };
