@@ -37,6 +37,12 @@ window.CUPID = {
       "role": "Admin",
       "photo": "photos/marie-mxuzqqkh.jpg",
       "focus": "50% 20%"
+    },
+    {
+      "name": "Rune",
+      "role": "BTS Manager",
+      "photo": "photos/rune-mxuzz4p3.jpg",
+      "focus": "50% 20%"
     }
   ]
 };
