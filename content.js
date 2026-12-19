@@ -63,9 +63,13 @@ window.CUPID = {
       "name": "Rune",
       "role": "Behind the Scenes Manager",
       "group": "core",
-      "bio": "",
+      "bio": "HEYY ik ben rune ik ben hier gewoon voor de fun ik dans niet maar help achter de schermen",
       "photo": "photos/rune.jpg",
-      "focus": "50% 20%"
+      "focus": "50% 20%",
+      "pronouns": "he/him",
+      "interests": "gamen",
+      "hobbies": "theater",
+      "color": "geel"
     }
   ]
 };
