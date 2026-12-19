@@ -41,7 +41,11 @@ window.CUPID = {
       "group": "core",
       "bio": "",
       "photo": "photos/riki.jpg",
-      "focus": "50% 18%"
+      "focus": "50% 18%",
+      "pronouns": "hij/hem",
+      "interests": "tadc, hbh, hb, md (chud starter pack)",
+      "hobbies": "muziek luisteren, acteren",
+      "color": "geel en roze🤤"
     },
     {
       "name": "Yanah",
