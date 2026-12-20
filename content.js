@@ -46,7 +46,7 @@ window.CUPID = {
       "bio": "ik ben echt zo excited om dit te doen guys",
       "photo": "photos/riki.jpg",
       "focus": "50% 18%",
-      "pronouns": "hij/hun",
+      "pronouns": "he/they",
       "interests": "tadc, hbh, hb, md (chud starter pack)",
       "hobbies": "muziek luisteren, acteren",
       "color": "geel en roze🤤"
