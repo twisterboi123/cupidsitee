@@ -51,9 +51,13 @@ window.CUPID = {
       "name": "Yanah",
       "role": "medeoprichter",
       "group": "core",
-      "bio": "",
+      "bio": "haihai! welkom op mijn profiel🍀",
       "photo": "photos/sam-mxuzw2rj.jpg",
-      "focus": "50% 20%"
+      "focus": "50% 20%",
+      "pronouns": "he/they",
+      "interests": "straykids,joost klein,cavetown, pawpatrol, bluey, tadc en DINOSAURUSEN🦕",
+      "hobbies": "dansen en zingen",
+      "color": "groen"
     },
     {
       "name": "Marie",
