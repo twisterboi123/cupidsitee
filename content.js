@@ -31,9 +31,13 @@ window.CUPID = {
       "name": "Rowan",
       "role": "Oprichter",
       "group": "core",
-      "bio": "",
+      "bio": "Yoyoyo, ik hoop dat jullie onze covers leuk vinden ^_^",
       "photo": "photos/rowan.jpg",
-      "focus": "50% 30%"
+      "focus": "50% 30%",
+      "pronouns": "he/him",
+      "interests": "k-pop, muziek, mha, tshd, given, whc",
+      "hobbies": "dansen, diy, gamen, muziek",
+      "color": "blauw"
     },
     {
       "name": "Rikki",
